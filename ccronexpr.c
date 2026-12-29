@@ -698,6 +698,7 @@ static int do_nextprev(cron_expr* expr, struct tm* calendar, int dot, int offset
         RF(CRON_CF_MONTH);        else continue;
         RI(CRON_CF_YEAR, expr->years, CRON_YEAR_OFFSET-CRON_MIN_YEARS, CRON_MAX_YEARS-CRON_MIN_YEARS, CRON_CF_NEXT);
         if (update_value < 0 || value == update_value) break;
+        dot = calendar->tm_year;
 #endif
     }
     if (iter_guard > CRON_MAX_DO_NEXTPREV_ITERS) update_value = -1;
